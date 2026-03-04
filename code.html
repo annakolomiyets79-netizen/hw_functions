@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna's hw!!</title>
+</head>
+
+<body>
+    <script>
+
+        function seconds(h, m, s) {
+            return h * 3600 + m * 60 + s;
+        }
+
+        function text(allSec) {
+            let h = Math.floor(allSec / 3600);
+            let rest = allSec % 3600;
+            let m = Math.floor(rest / 60);
+            let s = rest % 60;
+            if (h < 10) h = "0" + h;
+            if (m < 10) m = "0" + m;
+            if (s < 10) s = "0" + s;
+            return h + ":" + m + ":" + s;
+        }
+
+        function difference(h1, m1, s1, h2, m2, s2) {
+            let sec1 = seconds(h1, m1, s1);
+            let sec2 = seconds(h2, m2, s2);
+            let diff = Math.abs(sec1 - sec2);
+            return text(diff);
+        }
+
+        console.log(difference(1, 1, 5, 2, 30, 5))
+
+
+        function degree(a, b) {
+            if (b === 0) return 1;
+            let result = a;
+            for (let i = 0; i < b - 1; i++) {
+                result = result * a;
+            }
+            return result;
+        }
+        console.log(degree(2, 3))
+
+
+        function nod(a, b) {
+            if (b == 0) return a;
+            return nod(b, a % b);
+        }
+        console.log(nod(24, 8))
+
+
+        function max(n) {
+            if (n < 10) return n;
+            let last = n % 10;
+            let rest = max(Math.floor(n / 10));
+            if (last > rest) return last;
+            else return rest;
+        }
+        console.log(max(5341))
+
+        function prime(n, div = 2) {
+            if (n < 2) return false;
+            if (div === n) return true;
+            if (n % div === 0) return false;
+            return prime(n, div + 1);
+        }
+        console.log(prime(9))
+    </script>
+</body>
+
+</html>
